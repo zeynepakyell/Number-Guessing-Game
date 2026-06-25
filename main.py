@@ -1,23 +1,39 @@
 import random
 
-gizli_sayi = random.randint(1, 100)
-tahmin_hakki = 7
 
-print("Sayi tahmin oyununa hos geldin!")
-print("1 ile 100 arasinda bir sayi tuttum, bil bakalim!")
-print(f"Toplam {tahmin_hakki} tahmin hakkin var.\n")
+def oyunu_oyna():
+    gizli_sayi = random.randint(1, 100)
+    tahmin_hakki = 7
 
-while tahmin_hakki > 0:
-    tahmin = int(input("Tahminin: "))
-    tahmin_hakki -= 1
+    print("\n1 ile 100 arasinda bir sayi tuttum, bil bakalim!")
+    print(f"Toplam {tahmin_hakki} tahmin hakkin var.\n")
 
-    if tahmin < gizli_sayi:
-        print(f"Daha buyuk soyle! (Kalan hak: {tahmin_hakki})")
-    elif tahmin > gizli_sayi:
-        print(f"Daha kucuk soyle! (Kalan hak: {tahmin_hakki})")
-    else:
-        print("Tebrikler, dogru bildin!")
-        break
+    while tahmin_hakki > 0:
+        tahmin = int(input("Tahminin: "))
+        tahmin_hakki -= 1
 
-    if tahmin_hakki == 0:
-        print(f"Haklarin bitti! Dogru sayi: {gizli_sayi}")
+        if tahmin < gizli_sayi:
+            print(f"Daha buyuk soyle! (Kalan hak: {tahmin_hakki})")
+        elif tahmin > gizli_sayi:
+            print(f"Daha kucuk soyle! (Kalan hak: {tahmin_hakki})")
+        else:
+            print("Tebrikler, dogru bildin!")
+            return
+
+        if tahmin_hakki == 0:
+            print(f"Haklarin bitti! Dogru sayi: {gizli_sayi}")
+
+
+def main():
+    print("Sayi tahmin oyununa hos geldin!")
+
+    while True:
+        oyunu_oyna()
+        tekrar = input("\nTekrar oynamak ister misin? (e/h): ").lower()
+        if tekrar != "e":
+            print("Oynadigin icin tesekkurler, gorusmek uzere!")
+            break
+
+
+if __name__ == "__main__":
+    main()
