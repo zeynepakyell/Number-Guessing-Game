@@ -1,11 +1,25 @@
 import random
 
+def zorluk_sec():
+    print("\nZorluk sec:")
+    print("1 - Kolay   (1-50,  10 hak)")
+    print("2 - Orta    (1-100, 7 hak)")
+    print("3 - Zor     (1-200, 5 hak)")
+
+    secim = input("Seciminiz (1/2/3): ")
+
+    if secim == "1":
+        return 1, 50, 10
+    elif secim == "3":
+        return 1, 200, 5
+    else:
+        return 1, 100, 7
 
 def oyunu_oyna():
-    gizli_sayi = random.randint(1, 100)
-    tahmin_hakki = 7
+    alt_sinir, ust_sinir, tahmin_hakki = zorluk_sec()
+    gizli_sayi = random.randint(alt_sinir, ust_sinir)
 
-    print("\n1 ile 100 arasinda bir sayi tuttum, bil bakalim!")
+    print(f"\n{alt_sinir} ile {ust_sinir} arasinda bir sayi tuttum, bil bakalim!")
     print(f"Toplam {tahmin_hakki} tahmin hakkin var.\n")
 
     while tahmin_hakki > 0:
