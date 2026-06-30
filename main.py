@@ -1,5 +1,8 @@
 import random
 
+# Sayi tahmin oyunu - Gun 5: Skor sistemi eklendi
+
+
 def zorluk_sec():
     print("\nZorluk sec:")
     print("1 - Kolay   (1-50,  10 hak)")
@@ -9,14 +12,16 @@ def zorluk_sec():
     secim = input("Seciminiz (1/2/3): ")
 
     if secim == "1":
-        return 1, 50, 10
+        return 1, 50, 10, 1
     elif secim == "3":
-        return 1, 200, 5
+        return 1, 200, 5, 3
     else:
-        return 1, 100, 7
+        return 1, 100, 7, 2
+
 
 def oyunu_oyna():
-    alt_sinir, ust_sinir, tahmin_hakki = zorluk_sec()
+    alt_sinir, ust_sinir, tahmin_hakki, zorluk_carpani = zorluk_sec()
+    baslangic_hakki = tahmin_hakki
     gizli_sayi = random.randint(alt_sinir, ust_sinir)
 
     print(f"\n{alt_sinir} ile {ust_sinir} arasinda bir sayi tuttum, bil bakalim!")
@@ -31,21 +36,29 @@ def oyunu_oyna():
         elif tahmin > gizli_sayi:
             print(f"Daha kucuk soyle! (Kalan hak: {tahmin_hakki})")
         else:
+            kullanilan_hak = baslangic_hakki - tahmin_hakki
+            kalan_hak_puani = tahmin_hakki + 1
+            skor = kalan_hak_puani * 10 * zorluk_carpani
             print("Tebrikler, dogru bildin!")
-            return
+            print(f"{kullanilan_hak} hak kullandin, kazandigin skor: {skor}")
+            return skor
 
         if tahmin_hakki == 0:
             print(f"Haklarin bitti! Dogru sayi: {gizli_sayi}")
+    return 0
 
 
 def main():
     print("Sayi tahmin oyununa hos geldin!")
+    toplam_skor = 0
 
     while True:
-        oyunu_oyna()
+        toplam_skor += oyunu_oyna()
+        print(f"Toplam skorun: {toplam_skor}")
+
         tekrar = input("\nTekrar oynamak ister misin? (e/h): ").lower()
         if tekrar != "e":
-            print("Oynadigin icin tesekkurler, gorusmek uzere!")
+            print(f"Oynadigin icin tesekkurler! Toplam skorun: {toplam_skor}")
             break
 
 
